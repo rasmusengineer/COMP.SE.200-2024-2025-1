@@ -23,6 +23,32 @@ describe('isEmpty.js tests', () => {
         expect(result).to.be.false;
     });
 
+    it('should return true on empty map', () => {
+        const map = new Map();
+        const result = isEmpty(map);
+        expect(result).to.be.true;
+    });
+
+    it('should return false on non-empty map', () => {
+        const map = new Map();
+        map.set("a", 1);
+        const result = isEmpty(map);
+        expect(result).to.be.false;
+    });
+
+    it('should return true on empty set', () => {
+        const set = new Set();
+        const result = isEmpty(set);
+        expect(result).to.be.true;
+    });
+
+    it('should return false on non-empty set', () => {
+        const set = new Set();
+        set.add(1);
+        const result = isEmpty(set);
+        expect(result).to.be.false;
+    });
+
     it('should return true on empty array', () => {
         const result = isEmpty([]);
         expect(result).to.be.true;
