@@ -5,7 +5,7 @@ import * as td from "testdouble"
 
 let sliceStub,toIntegerStub, SUT
 
-describe("chunk.js tests", () => {
+describe("chunk.js tests with stubs", () => {
 
     beforeEach(async function() {
         //default export, not [ export { fucntion } ]
@@ -50,6 +50,30 @@ describe("chunk.js tests", () => {
         td.when(sliceStub.default(array,3,4)).thenReturn( ['d'] );
 
         const result = SUT.default(array)
+
+        expect(result).to.deep.equal([['a'], ['b'], ['c'], ['d']])
+    });
+});
+
+
+describe("chunk.js tests wihtout stubs (integration tests)", () => {
+
+    //testcase from chunk.js JSDoc
+    it("should split the array into chunks of the size 2", () => {
+        const result = chunk(['a', 'b', 'c', 'd'], 2)
+
+        expect(result).to.deep.equal([['a', 'b'], ['c', 'd']])
+    });
+
+    //testcase from chunk.js JSDoc
+    it("should put remaining elements into the final chunk", () => {
+        const result = chunk(['a', 'b', 'c', 'd'], 3)
+
+        expect(result).to.deep.equal([['a', 'b', 'c'], ['d']])
+    });
+
+    it("should use default size of 1, when second (size) parameter is not given", () => {
+        const result = chunk(['a', 'b', 'c', 'd'])
 
         expect(result).to.deep.equal([['a'], ['b'], ['c'], ['d']])
     });
