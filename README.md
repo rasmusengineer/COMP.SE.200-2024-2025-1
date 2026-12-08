@@ -2,16 +2,26 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/rasmusengineer/COMP.SE.200-2024-2025-1/badge.svg?branch=main)](https://coveralls.io/github/rasmusengineer/COMP.SE.200-2024-2025-1?branch=main)
 
-# Student template
+# COMP.SE.200 CI Assignment
 
 ## Purpose of this repository
 
-This is a project template for students participating in Software Testing course
-at Tampere University.
+A fork of the COMP.SE.200-2024-2025-1 Student template repository for the TUNI course COMP.SE.200. Unit tests are found under /test. AI assisted unit tests are suffixed with _ai. Unit tests are implemented for the following functions:
 
-The repository only contains the source code that is under testing, `package.json` skeleton
-and LICENSE file.
+- capitalize.js
+- ceil.js
+- chunk.js
+- clamp.js
+- compact.js
+- filter.js
+- get.js
+- isEmpty.js
+- reduce.js
+- toNumber.js
 
-Source code folder contains a separate license file that must **NOT** be removed under any circumstances!
-Removing this license file directly violates terms and conditions of the software under testing.
-Individuals who remove or modify the license file will also carry the consequences.
+## Local usage
+
+After acquiring a local copy of the repository:
+1. Run `npm install` to install dependencies.
+2. Run `npm test` to run tests.
+3. Run `npm run coverage` to generate coverage report.
